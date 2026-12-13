@@ -17,5 +17,7 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     long countByStatus(Status status);
 
+    List<Application> findByDeletedAtIsNullOrderByCreatedAtDesc();
+
     void deleteByUser_Id(Long userId);
 }
