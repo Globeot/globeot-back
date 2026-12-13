@@ -49,4 +49,7 @@ public class Application {
 
     private LocalDateTime deletedAt;
 
+    // 관리자가 점수를 등록(승인)한 시각 (UTC). 관리자 페이지 이전에 승인된 건은 NULL
+    private LocalDateTime approvedAt;
+
 }
