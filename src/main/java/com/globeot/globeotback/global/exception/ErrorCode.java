@@ -54,6 +54,11 @@
         APPLICATION_ALREADY_SUBMITTED(HttpStatus.BAD_REQUEST, "APPLICATION4005", "이미 지원 내역을 제출한 사용자입니다."),
         APPLICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "APPLICATION4006", "지원 정보를 찾을 수 없습니다."),
         APPLICATION_PENDING(HttpStatus.BAD_REQUEST, "APPLICATION4007", "지원서가 아직 처리 중입니다."),
+        INVALID_SCORE(HttpStatus.BAD_REQUEST, "APPLICATION4008", "점수 형식이 올바르지 않습니다."),
+        INVALID_REJECT_TYPE(HttpStatus.BAD_REQUEST, "APPLICATION4009", "누락 종류는 gpa 또는 language 여야 합니다."),
+
+        // Admin
+        ADMIN_ONLY(HttpStatus.FORBIDDEN, "ADMIN4031", "관리자만 접근할 수 있습니다."),
 
         // S3
         S3_UPLOAD_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "S35001", "파일 업로드에 실패했습니다."),
