@@ -97,6 +97,7 @@ public class AdminVerificationService {
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
             case "gpa" -> "학업 성적";
             case "language" -> "어학 성적";
+            case "both" -> "학업 성적과 어학 성적";
             default -> throw new CustomException(ErrorCode.INVALID_REJECT_TYPE);
         };
 
