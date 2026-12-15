@@ -120,6 +120,7 @@ Content-Type: application/json
 |---|---|---|
 | `gpa` | 학업 성적 누락 | "제출해주신 서류에 학업 성적이 표시되지 않아…" |
 | `language` | 어학 성적표 누락 | "제출해주신 서류에 어학 성적이 표시되지 않아…" |
+| `both` | 둘 다 누락 | "제출해주신 서류에 학업 성적과 어학 성적이 표시되지 않아…" |
 
 동작 순서:
 1. 지원자에게 반려 안내 메일 발송 (제목: `[글로벗] 지원 인증 반려 안내`)
@@ -147,7 +148,7 @@ Content-Type: application/json
 | 403 | - | 토큰 없이 호출 (Spring Security 기본 응답) |
 | 400 | `COMMON400` | body 누락 (`gpa`, `languageScore`, `type` 중 빈 값) |
 | 400 | `APPLICATION4008` | 점수 범위/단위 오류 (예: gpa 4.5, TOEFL 5.3, IELTS 5.5) |
-| 400 | `APPLICATION4009` | `type` 이 `gpa` / `language` 가 아님 |
+| 400 | `APPLICATION4009` | `type` 이 `gpa` / `language` / `both` 가 아님 |
 | 404 | `APPLICATION4006` | 없는(또는 이미 반려·삭제된) 지원서 id |
 | 500 | `EMAIL5001` | 반려 메일 발송 실패 (지원서는 그대로 남아 있음) |
 
