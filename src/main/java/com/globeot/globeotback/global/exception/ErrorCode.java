@@ -55,7 +55,7 @@
         APPLICATION_NOT_FOUND(HttpStatus.NOT_FOUND, "APPLICATION4006", "지원 정보를 찾을 수 없습니다."),
         APPLICATION_PENDING(HttpStatus.BAD_REQUEST, "APPLICATION4007", "지원서가 아직 처리 중입니다."),
         INVALID_SCORE(HttpStatus.BAD_REQUEST, "APPLICATION4008", "점수 형식이 올바르지 않습니다."),
-        INVALID_REJECT_TYPE(HttpStatus.BAD_REQUEST, "APPLICATION4009", "누락 종류는 gpa 또는 language 여야 합니다."),
+        INVALID_REJECT_TYPE(HttpStatus.BAD_REQUEST, "APPLICATION4009", "누락 종류는 gpa, language, both 중 하나여야 합니다."),
 
         // Admin
         ADMIN_ONLY(HttpStatus.FORBIDDEN, "ADMIN4031", "관리자만 접근할 수 있습니다."),
