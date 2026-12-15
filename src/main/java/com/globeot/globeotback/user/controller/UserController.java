@@ -26,10 +26,10 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<ApiResponse<User>> me(@AuthenticationPrincipal Long userId) {
+    public ResponseEntity<ApiResponse<UserProfileDto>> me(@AuthenticationPrincipal Long userId) {
         validateUserId(userId);
-        User user = userService.getUserById(userId);
-        return ResponseEntity.ok(ApiResponse.onSuccess(user));
+        // 엔티티를 그대로 내보내면 로그인 계정(비밀번호 해시 등)까지 직렬화되므로 DTO로 응답
+        return ResponseEntity.ok(ApiResponse.onSuccess(userService.getUserProfile(userId)));
     }
 
     @DeleteMapping("/me")

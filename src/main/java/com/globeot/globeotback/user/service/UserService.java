@@ -102,7 +102,8 @@ public class UserService {
                 user.getId(),
                 user.getNickname(),
                 user.getEmail(),
-                user.getExchangeStatus()
+                user.getExchangeStatus(),
+                user.getRole()
         );
     }
 
@@ -125,7 +126,8 @@ public class UserService {
                 user.getId(),
                 user.getNickname(),
                 user.getEmail(),
-                user.getExchangeStatus()
+                user.getExchangeStatus(),
+                user.getRole()
         );
     }
 
