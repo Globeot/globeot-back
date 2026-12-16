@@ -15,6 +15,7 @@ import com.globeot.globeotback.user.enums.UserRole;
 import com.globeot.globeotback.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -34,6 +35,9 @@ public class AdminVerificationService {
     private final ApplicationRepository applicationRepository;
     private final UserRepository userRepository;
     private final JavaMailSender mailSender;
+
+    @Value("${app.notify.front-url:https://globeot.vercel.app}")
+    private String frontUrl;
 
     /** 관리자(users.role = ADMIN)가 아니면 403 */
     public void checkAdmin(Long userId) {
@@ -95,9 +99,9 @@ public class AdminVerificationService {
     public void reject(Long adminId, Long applicationId, String type) {
         checkAdmin(adminId);
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
-            case "gpa" -> "어학 성적은 잘 확인됐습니다!\n"
+            case "gpa" -> "어학 성적은 잘 확인됐습니다.\n"
                     + "다만 학업 성적이 보이지 않아, 학업 성적이 보이는 화면으로 다시 한번 제출 부탁드려요!";
-            case "language" -> "학업 성적은 잘 확인됐습니다!\n"
+            case "language" -> "학업 성적은 잘 확인됐습니다.\n"
                     + "다만 어학 성적이 보이지 않아, 어학 성적이 보이는 성적표로 다시 한번 제출 부탁드려요!";
             case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아,\n"
                     + "두 가지 모두 보이는 화면으로 다시 한번 제출 부탁드려요!";
@@ -125,7 +129,7 @@ public class AdminVerificationService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setTo(email);
             message.setSubject(REJECT_SUBJECT);
-            message.setText(rejectBody(missing));
+            message.setText(rejectBody(missing, frontUrl + "/application-db"));
             mailSender.send(message);
         } catch (Exception e) {
             log.warn("반려 안내 메일 발송 실패: {}", e.getMessage());
@@ -134,14 +138,15 @@ public class AdminVerificationService {
     }
 
     /** reason: 누락 종류별 안내 문단 */
-    static String rejectBody(String reason) {
+    static String rejectBody(String reason, String resubmitUrl) {
         return "안녕하세요, 글로벗입니다 :)\n\n"
-                + "글로벗에 지원 정보를 등록해 주셔서 감사합니다!\n\n"
+                + "글로벗에 지원 정보를 등록해 주셔서 감사합니다.\n\n"
                 + reason + "\n\n"
                 + "아래 내용을 참고해서 다시 제출해 주시면\n"
                 + "바로 확인 후 랭킹 반영하겠습니다!\n\n"
                 + "- 학업 성적: 누적 평점(4.3 만점)이 보이는 화면\n"
                 + "- 어학 성적: Overall 점수가 보이는 성적표\n\n"
+                + "다시 제출하기: " + resubmitUrl + "\n\n"
                 + "교환학생 준비를 글로벗이 응원합니다!\n\n"
                 + "글로벗 드림";
     }
