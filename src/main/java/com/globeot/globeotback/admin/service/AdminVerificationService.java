@@ -96,11 +96,11 @@ public class AdminVerificationService {
         checkAdmin(adminId);
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
             case "gpa" -> "어학 성적은 잘 확인됐습니다!\n"
-                    + "다만 학업 성적이 보이지 않아서, 학업 성적이 보이는 화면으로 다시 제출 부탁드려요!";
+                    + "다만 학업 성적이 보이지 않아, 학업 성적이 보이는 화면으로 다시 한번 제출 부탁드려요!";
             case "language" -> "학업 성적은 잘 확인됐습니다!\n"
-                    + "다만 어학 성적이 보이지 않아서, 어학 성적이 보이는 성적표로 다시 제출 부탁드려요!";
-            case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아서,\n"
-                    + "두 가지 모두 보이는 화면으로 다시 제출 부탁드려요!";
+                    + "다만 어학 성적이 보이지 않아, 어학 성적이 보이는 성적표로 다시 한번 제출 부탁드려요!";
+            case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아,\n"
+                    + "두 가지 모두 보이는 화면으로 다시 한번 제출 부탁드려요!";
             default -> throw new CustomException(ErrorCode.INVALID_REJECT_TYPE);
         };
 
@@ -136,7 +136,7 @@ public class AdminVerificationService {
     /** reason: 누락 종류별 안내 문단 */
     static String rejectBody(String reason) {
         return "안녕하세요, 글로벗입니다 :)\n\n"
-                + "글로벗에 지원 정보를 등록해 주셔서 감사해요!\n\n"
+                + "글로벗에 지원 정보를 등록해 주셔서 감사합니다!\n\n"
                 + reason + "\n\n"
                 + "아래 내용을 참고해서 다시 제출해 주시면\n"
                 + "바로 확인 후 랭킹 반영하겠습니다!\n\n"
