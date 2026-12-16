@@ -46,6 +46,7 @@ public class AuthAccount {
     @Getter
     @Setter
     @Column(name = "password_hash", length = 255)
+    @JsonIgnore
     private String passwordHash;
 
     @Getter

@@ -29,7 +29,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AdminVerificationService {
 
-    static final String REJECT_SUBJECT = "[글로벗] 지원 인증 반려 안내";
+    static final String REJECT_SUBJECT = "[글로벗] 성적 인증을 한 번만 더 부탁드려요";
 
     private final ApplicationRepository applicationRepository;
     private final UserRepository userRepository;
@@ -95,9 +95,12 @@ public class AdminVerificationService {
     public void reject(Long adminId, Long applicationId, String type) {
         checkAdmin(adminId);
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
-            case "gpa" -> "학업 성적";
-            case "language" -> "어학 성적";
-            case "both" -> "학업 성적과 어학 성적";
+            case "gpa" -> "어학 성적은 잘 확인됐습니다!\n"
+                    + "다만 학업 성적이 보이지 않아, 학업 성적이 보이는 화면으로 다시 한번 제출 부탁드려요!";
+            case "language" -> "학업 성적은 잘 확인됐습니다!\n"
+                    + "다만 어학 성적이 보이지 않아, 어학 성적이 보이는 성적표로 다시 한번 제출 부탁드려요!";
+            case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아,\n"
+                    + "두 가지 모두 보이는 화면으로 다시 한번 제출 부탁드려요!";
             default -> throw new CustomException(ErrorCode.INVALID_REJECT_TYPE);
         };
 
@@ -130,11 +133,16 @@ public class AdminVerificationService {
         }
     }
 
-    static String rejectBody(String missing) {
-        return "안녕하세요 글로벗입니다.\n\n"
-                + "제출해주신 서류에 " + missing + "이 표시되지 않아 지원 인증이 반려되었습니다.\n\n"
-                + "랭킹을 보시길 원하신다면 재제출 부탁드립니다.\n\n"
-                + "감사합니다.\n\n"
+    /** reason: 누락 종류별 안내 문단 */
+    static String rejectBody(String reason) {
+        return "안녕하세요, 글로벗입니다 :)\n\n"
+                + "글로벗에 지원 정보를 등록해 주셔서 감사합니다!\n\n"
+                + reason + "\n\n"
+                + "아래 내용을 참고해서 다시 제출해 주시면\n"
+                + "바로 확인 후 랭킹 반영하겠습니다!\n\n"
+                + "- 학업 성적: 누적 평점(4.3 만점)이 보이는 화면\n"
+                + "- 어학 성적: Overall 점수가 보이는 성적표\n\n"
+                + "교환학생 준비를 글로벗이 응원합니다!\n\n"
                 + "글로벗 드림";
     }
 }
