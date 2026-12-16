@@ -30,6 +30,9 @@ public class ApplicationNotifier {
     @Value("${app.notify.admin-email:}")
     private String adminEmail;
 
+    @Value("${app.notify.front-url:https://globeot.vercel.app}")
+    private String frontUrl;
+
     @Async
     public void notifyNewApplication(String semester, String firstChoiceSchool, long pendingCount) {
         if (adminEmail == null || adminEmail.isBlank()) {
@@ -46,7 +49,8 @@ public class ApplicationNotifier {
                             + "- 1지망: " + (firstChoiceSchool != null ? firstChoiceSchool : "-") + "\n"
                             + "- 제출 시각: " + ZonedDateTime.now(KST).format(TIME_FORMAT) + " (KST)\n"
                             + "- 현재 승인 대기: " + pendingCount + "건\n\n"
-                            + "관리자 화면에서 성적표를 확인하고 승인해 주세요."
+                            + "관리자 화면에서 성적표를 확인하고 승인해 주세요.\n"
+                            + frontUrl + "/admin/verification"
             );
             mailSender.send(message);
         } catch (Exception e) {
