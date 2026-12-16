@@ -95,9 +95,9 @@ public class AdminVerificationService {
     public void reject(Long adminId, Long applicationId, String type) {
         checkAdmin(adminId);
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
-            case "gpa" -> "어학 성적은 잘 확인했어요!\n"
+            case "gpa" -> "어학 성적은 잘 확인됐습니다!\n"
                     + "다만 학업 성적이 보이지 않아서, 학업 성적이 보이는 화면으로 다시 제출 부탁드려요!";
-            case "language" -> "학업 성적은 잘 확인했어요!\n"
+            case "language" -> "학업 성적은 잘 확인됐습니다!\n"
                     + "다만 어학 성적이 보이지 않아서, 어학 성적이 보이는 성적표로 다시 제출 부탁드려요!";
             case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아서,\n"
                     + "두 가지 모두 보이는 화면으로 다시 제출 부탁드려요!";
