@@ -61,6 +61,8 @@
         ADMIN_ONLY(HttpStatus.FORBIDDEN, "ADMIN4031", "관리자만 접근할 수 있습니다."),
 
         // S3
+        INVALID_FILE_TYPE(HttpStatus.BAD_REQUEST, "FILE4001", "jpg, png, heic, pdf 파일만 업로드할 수 있습니다."),
+        INVALID_IMAGE_TYPE(HttpStatus.BAD_REQUEST, "FILE4002", "jpg, png, heic 이미지만 업로드할 수 있습니다."),
         S3_UPLOAD_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "S35001", "파일 업로드에 실패했습니다."),
         FILE_SIZE_EXCEEDED(HttpStatus.PAYLOAD_TOO_LARGE, "FILE4131", "파일 크기가 허용 한도(10MB)를 초과했습니다.");
 

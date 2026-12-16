@@ -62,8 +62,11 @@ public class ApplicationService {
 
         validateSchools(request.getSchools());
 
-        String gpaImageUrl = s3Service.upload(gpaImage);
-        String englishScoreImageUrl = s3Service.upload(englishScoreImage);
+        // 둘 다 형식을 먼저 확인해서, 하나만 올라가고 실패하는 일이 없게 한다
+        s3Service.validate(gpaImage, UploadFileType.DOCUMENTS);
+        s3Service.validate(englishScoreImage, UploadFileType.DOCUMENTS);
+        String gpaImageUrl = s3Service.uploadDocument(gpaImage);
+        String englishScoreImageUrl = s3Service.uploadDocument(englishScoreImage);
 
         List<Map<String, Object>> schoolsJsonList = request.getSchools().stream()
                 .map(s -> {
