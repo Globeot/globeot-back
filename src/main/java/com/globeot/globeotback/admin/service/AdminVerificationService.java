@@ -30,7 +30,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AdminVerificationService {
 
-    static final String REJECT_SUBJECT = "[글로벗] 성적 인증을 한 번만 더 부탁드려요";
+    static final String REJECT_SUBJECT = "[글로벗] 성적 인증 보완 요청";
 
     private final ApplicationRepository applicationRepository;
     private final UserRepository userRepository;
@@ -99,9 +99,9 @@ public class AdminVerificationService {
     public void reject(Long adminId, Long applicationId, String type) {
         checkAdmin(adminId);
         String missing = switch (type == null ? "" : type.trim().toLowerCase()) {
-            case "gpa" -> "어학 성적은 잘 확인됐습니다.\n"
+            case "gpa" -> "첨부해주신 어학 성적은 정상적으로 확인되었습니다.\n"
                     + "다만 학업 성적이 보이지 않아, 학업 성적이 보이는 화면으로 다시 한번 제출 부탁드려요!";
-            case "language" -> "학업 성적은 잘 확인됐습니다.\n"
+            case "language" -> "첨부해주신 학업 성적은 정상적으로 확인되었습니다.\n"
                     + "다만 어학 성적이 보이지 않아, 어학 성적이 보이는 성적표로 다시 한번 제출 부탁드려요!";
             case "both" -> "제출해주신 서류에서 학업 성적과 어학 성적이 보이지 않아,\n"
                     + "두 가지 모두 보이는 화면으로 다시 한번 제출 부탁드려요!";
@@ -129,7 +129,7 @@ public class AdminVerificationService {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setTo(email);
             message.setSubject(REJECT_SUBJECT);
-            message.setText(rejectBody(missing, frontUrl + "/application-db"));
+            message.setText(rejectBody(missing, frontUrl));
             mailSender.send(message);
         } catch (Exception e) {
             log.warn("반려 안내 메일 발송 실패: {}", e.getMessage());
